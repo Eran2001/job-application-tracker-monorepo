@@ -73,7 +73,7 @@ export function AppSidebar() {
 
             if (sidebarCollapsed) {
               return (
-                <li key={item.to}>
+                <li key={item.to} className="flex justify-center">
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Link
@@ -117,7 +117,7 @@ export function AppSidebar() {
       <Separator />
 
       {/* Settings link */}
-      <div className="p-2">
+      <div className={cn("p-2", sidebarCollapsed && "flex justify-center")}>
         {sidebarCollapsed ? (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -152,7 +152,7 @@ export function AppSidebar() {
       </div>
 
       {/* Collapse toggle */}
-      <div className="border-t p-2">
+      <div className={cn("border-t p-2", sidebarCollapsed && "flex justify-center")}>
         <Button
           variant="ghost"
           size="icon"

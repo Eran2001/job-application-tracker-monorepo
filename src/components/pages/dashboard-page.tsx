@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router'
+import { Link } from "@tanstack/react-router";
 import {
   Briefcase,
   TrendingUp,
@@ -6,27 +6,42 @@ import {
   CheckCircle,
   Clock,
   ArrowRight,
-} from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Progress } from '@/components/ui/progress'
-import { Skeleton } from '@/components/ui/skeleton'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { StatusBadge } from '@/components/status-badge'
-import { useDashboardStats } from '@/hooks/use-dashboard'
-import { useApplications } from '@/hooks/use-applications'
-import { formatDate, formatRelativeDate, currencyFormat } from '@/lib/utils'
-import type { ApplicationStatus } from '@/types'
+} from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { StatusBadge } from "@/components/status-badge";
+import { useDashboardStats } from "@/hooks/use-dashboard";
+import { useApplications } from "@/hooks/use-applications";
+import { formatDate, formatRelativeDate } from "@/lib/utils";
+import type { ApplicationStatus } from "@/types";
 
-const statusOrder: ApplicationStatus[] = ['saved', 'applied', 'interviewing', 'offer', 'rejected', 'withdrawn']
+const statusOrder: ApplicationStatus[] = [
+  "saved",
+  "applied",
+  "interviewing",
+  "offer",
+  "rejected",
+  "withdrawn",
+];
 
 export function DashboardPage() {
-  const { data: stats, isLoading: statsLoading } = useDashboardStats()
-  const { data: applications, isLoading: appsLoading } = useApplications()
+  const { data: stats, isLoading: statsLoading } = useDashboardStats();
+  const { data: applications, isLoading: appsLoading } = useApplications();
 
   const recentApplications = applications
-    ?.sort((a, b) => new Date(b.lastActivity).getTime() - new Date(a.lastActivity).getTime())
-    .slice(0, 5)
+    ?.sort(
+      (a, b) =>
+        new Date(b.lastActivity).getTime() - new Date(a.lastActivity).getTime(),
+    )
+    .slice(0, 5);
 
   return (
     <div className="flex flex-col gap-6">
@@ -71,31 +86,36 @@ export function DashboardPage() {
             <div className="flex flex-col gap-4">
               <div className="flex h-4 overflow-hidden rounded-full">
                 {statusOrder.map((status) => {
-                  const count = stats?.statusBreakdown[status] ?? 0
-                  const total = stats?.totalApplications ?? 1
-                  const percentage = (count / total) * 100
-                  if (percentage === 0) return null
+                  const count = stats?.statusBreakdown[status] ?? 0;
+                  const total = stats?.totalApplications ?? 1;
+                  const percentage = (count / total) * 100;
+                  if (percentage === 0) return null;
                   return (
                     <div
                       key={status}
-                      className={`status-${status} opacity-80`}
-                      style={{ width: `${percentage}%` }}
+                      style={{
+                        width: `${percentage}%`,
+                        backgroundColor: `var(--status-${status})`,
+                      }}
                     />
-                  )
+                  );
                 })}
               </div>
               <div className="flex flex-wrap gap-4">
                 {statusOrder.map((status) => {
-                  const count = stats?.statusBreakdown[status] ?? 0
-                  if (count === 0) return null
+                  const count = stats?.statusBreakdown[status] ?? 0;
+                  if (count === 0) return null;
                   return (
                     <div key={status} className="flex items-center gap-2">
-                      <div className={`size-3 rounded-full status-${status}`} />
+                      <div
+                        className="size-3 rounded-full"
+                        style={{ backgroundColor: `var(--status-${status})` }}
+                      />
                       <span className="text-sm text-muted-foreground capitalize">
                         {status}: {count}
                       </span>
                     </div>
-                  )
+                  );
                 })}
               </div>
             </div>
@@ -103,10 +123,10 @@ export function DashboardPage() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-6 lg:grid-cols-2">
         {/* Recent Applications */}
         <Card>
-          <CardHeader className="flex-row items-center justify-between">
+          <CardHeader className="flex items-center justify-between">
             <div>
               <CardTitle>Recent Applications</CardTitle>
               <CardDescription>Your latest job applications</CardDescription>
@@ -125,7 +145,10 @@ export function DashboardPage() {
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col gap-4">
+              <div
+                className="flex flex-col gap-4 overflow-y-auto"
+                style={{ maxHeight: recentApplications && recentApplications.length > 5 ? '22rem' : undefined }}
+              >
                 {recentApplications?.map((app) => (
                   <Link
                     key={app.id}
@@ -134,12 +157,19 @@ export function DashboardPage() {
                     className="flex items-center gap-4 rounded-lg p-2 transition-colors hover:bg-muted/50"
                   >
                     <Avatar className="size-10">
-                      <AvatarImage src={app.companyLogo} alt={app.companyName} />
+                      <AvatarImage
+                        src={app.companyLogo}
+                        alt={app.companyName}
+                      />
                       <AvatarFallback>{app.companyName[0]}</AvatarFallback>
                     </Avatar>
                     <div className="flex flex-1 flex-col gap-1 overflow-hidden">
-                      <span className="truncate font-medium">{app.position}</span>
-                      <span className="truncate text-sm text-muted-foreground">{app.companyName}</span>
+                      <span className="truncate font-medium">
+                        {app.position}
+                      </span>
+                      <span className="truncate text-sm text-muted-foreground">
+                        {app.companyName}
+                      </span>
                     </div>
                     <div className="flex flex-col items-end gap-1">
                       <StatusBadge status={app.status} />
@@ -170,12 +200,19 @@ export function DashboardPage() {
             ) : stats?.upcomingInterviews.length === 0 ? (
               <div className="flex flex-col items-center justify-center gap-2 py-8 text-center">
                 <Calendar className="size-10 text-muted-foreground/50" />
-                <p className="text-sm text-muted-foreground">No upcoming interviews</p>
+                <p className="text-sm text-muted-foreground">
+                  No upcoming interviews
+                </p>
               </div>
             ) : (
-              <div className="flex flex-col gap-4">
+              <div
+                className="flex flex-col gap-4 overflow-y-auto"
+                style={{ maxHeight: stats && stats.upcomingInterviews.length > 4 ? '22rem' : undefined }}
+              >
                 {stats?.upcomingInterviews.map((interview) => {
-                  const app = applications?.find((a) => a.id === interview.applicationId)
+                  const app = applications?.find(
+                    (a) => a.id === interview.applicationId,
+                  );
                   return (
                     <div
                       key={interview.id}
@@ -193,11 +230,15 @@ export function DashboardPage() {
                         </span>
                       </div>
                       <div className="flex flex-col items-end gap-1">
-                        <span className="text-sm font-medium">{formatDate(interview.date)}</span>
-                        <span className="text-xs text-muted-foreground">{interview.time}</span>
+                        <span className="text-sm font-medium">
+                          {formatDate(interview.date)}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          {interview.time}
+                        </span>
                       </div>
                     </div>
-                  )
+                  );
                 })}
               </div>
             )}
@@ -205,14 +246,14 @@ export function DashboardPage() {
         </Card>
       </div>
     </div>
-  )
+  );
 }
 
 interface StatCardProps {
-  title: string
-  value: string | number
-  icon: React.ComponentType<{ className?: string }>
-  loading?: boolean
+  title: string;
+  value: string | number;
+  icon: React.ComponentType<{ className?: string }>;
+  loading?: boolean;
 }
 
 function StatCard({ title, value, icon: Icon, loading }: StatCardProps) {
@@ -232,5 +273,5 @@ function StatCard({ title, value, icon: Icon, loading }: StatCardProps) {
         </div>
       </CardContent>
     </Card>
-  )
+  );
 }

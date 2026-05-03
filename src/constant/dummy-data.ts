@@ -215,6 +215,24 @@ export const interviews: Interview[] = [
     status: 'scheduled',
     notes: 'Final round with founders',
   },
+  {
+    id: 'i7',
+    applicationId: 'a3',
+    type: 'video',
+    date: '2026-05-09',
+    time: '10:30 AM',
+    status: 'scheduled',
+    notes: 'Behavioral interview with HR and team lead',
+  },
+  {
+    id: 'i8',
+    applicationId: 'a4',
+    type: 'onsite',
+    date: '2026-05-12',
+    time: '9:00 AM',
+    status: 'scheduled',
+    notes: 'Full day onsite — portfolio review and design critique',
+  },
 ]
 
 export const applications: Application[] = [
