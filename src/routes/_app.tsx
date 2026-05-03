@@ -1,10 +1,10 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import { AppLayout } from '@/components/layout/app-layout'
-import { useAuthStore } from '@/store'
+import { useStore } from '@/store'
 
 export const Route = createFileRoute('/_app')({
   beforeLoad: () => {
-    const { isAuthenticated } = useAuthStore.getState()
+    const { isAuthenticated } = useStore.getState()
     if (!isAuthenticated) {
       throw redirect({ to: '/login' })
     }

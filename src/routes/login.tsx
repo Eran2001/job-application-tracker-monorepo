@@ -1,10 +1,10 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { LoginPage } from '@/components/pages/login-page'
-import { useAuthStore } from '@/store'
+import { useStore } from '@/store'
 
 export const Route = createFileRoute('/login')({
   beforeLoad: () => {
-    const { isAuthenticated } = useAuthStore.getState()
+    const { isAuthenticated } = useStore.getState()
     if (isAuthenticated) {
       throw redirect({ to: '/' })
     }
