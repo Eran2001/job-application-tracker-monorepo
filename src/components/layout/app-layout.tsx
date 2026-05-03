@@ -13,14 +13,14 @@ export function AppLayout({ children }: AppLayoutProps) {
   const sidebarCollapsed = useUIStore((s) => s.sidebarCollapsed);
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex h-screen overflow-hidden bg-background">
       {/* Desktop Sidebar */}
       <AppSidebar />
 
       {/* Main content area */}
       <div
         className={cn(
-          "flex flex-1 flex-col transition-all duration-200",
+          "flex flex-1 flex-col overflow-hidden transition-all duration-200",
           sidebarCollapsed ? "lg:pl-16" : "lg:pl-42",
         )}
       >
