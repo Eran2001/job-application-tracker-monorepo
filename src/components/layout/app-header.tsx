@@ -1,7 +1,7 @@
-import { useNavigate, useRouterState } from '@tanstack/react-router'
-import { Search, Plus, Bell, Moon, Sun, LogOut } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
+import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { Search, Plus, Bell, Moon, Sun, LogOut } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,50 +9,51 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
   DropdownMenuLabel,
-} from '@/components/ui/dropdown-menu'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { useUIStore, useAuthStore } from '@/store'
-import { getInitials } from '@/lib/utils'
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useUIStore, useAuthStore } from "@/store";
+import { getInitials } from "@/lib/utils";
+import { Notification } from "@/lib/notification";
 
 const pageTitles: Record<string, string> = {
-  '/': 'Dashboard',
-  '/board': 'Board',
-  '/applications': 'Applications',
-  '/companies': 'Companies',
-  '/contacts': 'Contacts',
-  '/documents': 'Documents',
-  '/settings': 'Settings',
-}
+  "/": "Dashboard",
+  "/board": "Board",
+  "/applications": "Applications",
+  "/companies": "Companies",
+  "/contacts": "Contacts",
+  "/documents": "Documents",
+  "/settings": "Settings",
+};
 
 export function AppHeader() {
-  const router = useRouterState()
-  const currentPath = router.location.pathname
-  const theme = useUIStore((s) => s.theme)
-  const setTheme = useUIStore((s) => s.setTheme)
-  const user = useAuthStore((s) => s.user)
-  const logout = useAuthStore((s) => s.logout)
-  const navigate = useNavigate()
+  const router = useRouterState();
+  const currentPath = router.location.pathname;
+  const theme = useUIStore((s) => s.theme);
+  const setTheme = useUIStore((s) => s.setTheme);
+  const user = useAuthStore((s) => s.user);
+  const logout = useAuthStore((s) => s.logout);
+  const navigate = useNavigate();
 
   const handleLogout = () => {
-    logout()
-    navigate({ to: '/login' })
-  }
+    logout();
+    navigate({ to: "/login" });
+  };
 
   // Get title for current page
   const getTitle = () => {
     // Exact match first
     if (pageTitles[currentPath]) {
-      return pageTitles[currentPath]
+      return pageTitles[currentPath];
     }
     // Check for detail pages
-    if (currentPath.startsWith('/applications/')) {
-      return 'Application Details'
+    if (currentPath.startsWith("/applications/")) {
+      return "Application Details";
     }
-    if (currentPath.startsWith('/companies/')) {
-      return 'Company Details'
+    if (currentPath.startsWith("/companies/")) {
+      return "Company Details";
     }
-    return 'Trackr'
-  }
+    return "Trackr";
+  };
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background px-4 lg:px-6">
@@ -82,8 +83,16 @@ export function AppHeader() {
         </DropdownMenu>
 
         {/* Theme toggle */}
-        <Button variant="ghost" size="icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-          {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+        >
+          {theme === "dark" ? (
+            <Sun className="size-4" />
+          ) : (
+            <Moon className="size-4" />
+          )}
         </Button>
 
         {/* Notifications */}
@@ -98,17 +107,24 @@ export function AppHeader() {
             <Button variant="ghost" size="icon" className="rounded-full">
               <Avatar className="size-8">
                 <AvatarImage src={user?.avatar} />
-                <AvatarFallback className="text-xs">{getInitials(user?.name || 'U')}</AvatarFallback>
+                <AvatarFallback className="text-xs">
+                  {getInitials(user?.name || "U")}
+                </AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
             <DropdownMenuLabel className="flex flex-col gap-0.5">
               <span className="font-medium">{user?.name}</span>
-              <span className="text-xs font-normal text-muted-foreground">{user?.email}</span>
+              <span className="text-xs font-normal text-muted-foreground">
+                {user?.email}
+              </span>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive">
+            <DropdownMenuItem
+              onClick={handleLogout}
+              className="text-destructive focus:text-destructive"
+            >
               <LogOut className="size-4" />
               Sign out
             </DropdownMenuItem>
@@ -116,5 +132,5 @@ export function AppHeader() {
         </DropdownMenu>
       </div>
     </header>
-  )
+  );
 }

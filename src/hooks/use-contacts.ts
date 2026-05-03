@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { contacts as initialContacts } from '@/data/dummy-data'
+import { contacts as initialContacts } from '@/constant/dummy-data'
 import type { Contact } from '@/types'
 import { delay, generateId } from '@/lib/utils'
 

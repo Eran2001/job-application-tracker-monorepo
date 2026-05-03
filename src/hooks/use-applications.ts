@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { applications as initialApplications } from '@/data/dummy-data'
+import { applications as initialApplications } from '@/constant/dummy-data'
 import type { Application, ApplicationStatus } from '@/types'
 import { delay, generateId } from '@/lib/utils'
 

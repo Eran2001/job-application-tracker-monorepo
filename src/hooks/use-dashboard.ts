@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { applications, interviews } from '@/data/dummy-data'
+import { applications, interviews } from '@/constant/dummy-data'
 import type { DashboardStats, ApplicationStatus } from '@/types'
 import { delay } from '@/lib/utils'
 
