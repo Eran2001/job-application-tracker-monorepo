@@ -9,15 +9,12 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
-  LogOut,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { useUIStore, useAuthStore } from '@/store'
+import { useUIStore } from '@/store'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Separator } from '@/components/ui/separator'
-import { getInitials } from '@/lib/utils'
 
 const navItems = [
   { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
@@ -31,8 +28,6 @@ const navItems = [
 export function AppSidebar() {
   const sidebarCollapsed = useUIStore((s) => s.sidebarCollapsed)
   const setSidebarCollapsed = useUIStore((s) => s.setSidebarCollapsed)
-  const user = useAuthStore((s) => s.user)
-  const logout = useAuthStore((s) => s.logout)
   const router = useRouterState()
   const currentPath = router.location.pathname
 
@@ -137,52 +132,6 @@ export function AppSidebar() {
             <Settings className="size-5" />
             Settings
           </Link>
-        )}
-      </div>
-
-      <Separator />
-
-      {/* User section */}
-      <div className={cn('p-2', sidebarCollapsed && 'flex flex-col items-center')}>
-        {sidebarCollapsed ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                onClick={() => logout()}
-                className="flex size-10 items-center justify-center rounded-md text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
-              >
-                <Avatar className="size-8">
-                  <AvatarImage src={user?.avatar} />
-                  <AvatarFallback className="text-xs">{getInitials(user?.name || 'U')}</AvatarFallback>
-                </Avatar>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent side="right">
-              <div className="flex flex-col">
-                <span className="font-medium">{user?.name}</span>
-                <span className="text-muted-foreground">{user?.email}</span>
-              </div>
-            </TooltipContent>
-          </Tooltip>
-        ) : (
-          <div className="flex items-center gap-3 rounded-md px-3 py-2">
-            <Avatar className="size-8">
-              <AvatarImage src={user?.avatar} />
-              <AvatarFallback className="text-xs">{getInitials(user?.name || 'U')}</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-1 flex-col overflow-hidden">
-              <span className="truncate text-sm font-medium text-sidebar-foreground">{user?.name}</span>
-              <span className="truncate text-xs text-sidebar-foreground/70">{user?.email}</span>
-            </div>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={() => logout()}
-              className="shrink-0 text-sidebar-foreground/70 hover:text-sidebar-foreground"
-            >
-              <LogOut className="size-4" />
-            </Button>
-          </div>
         )}
       </div>
 

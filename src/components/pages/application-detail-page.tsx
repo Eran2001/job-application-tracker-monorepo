@@ -25,7 +25,7 @@ import { useDocuments } from '@/hooks/use-documents'
 import { formatDate, currencyFormat, getInitials } from '@/lib/utils'
 
 export function ApplicationDetailPage() {
-  const { id } = useParams({ from: '/_app/applications/$id' })
+  const { id } = useParams({ from: '/_app/applications_/$id' })
   const { data: application, isLoading } = useApplication(id)
   const { data: contacts } = useContacts()
   const { data: documents } = useDocuments()

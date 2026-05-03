@@ -21,7 +21,7 @@ import { useContacts } from '@/hooks/use-contacts'
 import { formatDate, getInitials } from '@/lib/utils'
 
 export function CompanyDetailPage() {
-  const { id } = useParams({ from: '/_app/companies/$id' })
+  const { id } = useParams({ from: '/_app/companies_/$id' })
   const { data: company, isLoading } = useCompany(id)
   const { data: applications } = useApplications()
   const { data: contacts } = useContacts()

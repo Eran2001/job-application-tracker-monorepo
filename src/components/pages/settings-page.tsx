@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { User, Bell, Palette, Shield, LogOut } from 'lucide-react'
+import { User, Bell, Shield, LogOut } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -8,21 +8,12 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Separator } from '@/components/ui/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import { useAuthStore, useUIStore } from '@/store'
+import { useAuthStore } from '@/store'
 import { getInitials } from '@/lib/utils'
 
 export function SettingsPage() {
   const user = useAuthStore((s) => s.user)
   const logout = useAuthStore((s) => s.logout)
-  const theme = useUIStore((s) => s.theme)
-  const setTheme = useUIStore((s) => s.setTheme)
   const navigate = useNavigate()
 
   const [name, setName] = useState(user?.name ?? '')
@@ -40,10 +31,6 @@ export function SettingsPage() {
           <TabsTrigger value="profile">
             <User className="size-4" />
             Profile
-          </TabsTrigger>
-          <TabsTrigger value="appearance">
-            <Palette className="size-4" />
-            Appearance
           </TabsTrigger>
           <TabsTrigger value="notifications">
             <Bell className="size-4" />
@@ -103,33 +90,6 @@ export function SettingsPage() {
 
               <div className="flex justify-end">
                 <Button>Save Changes</Button>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="appearance">
-          <Card>
-            <CardHeader>
-              <CardTitle>Appearance</CardTitle>
-              <CardDescription>Customize the look and feel of the application</CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-6">
-              <div className="flex flex-col gap-2">
-                <Label>Theme</Label>
-                <Select value={theme} onValueChange={(v) => setTheme(v as 'light' | 'dark' | 'system')}>
-                  <SelectTrigger className="w-48">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="light">Light</SelectItem>
-                    <SelectItem value="dark">Dark</SelectItem>
-                    <SelectItem value="system">System</SelectItem>
-                  </SelectContent>
-                </Select>
-                <span className="text-sm text-muted-foreground">
-                  Select your preferred color scheme
-                </span>
               </div>
             </CardContent>
           </Card>
